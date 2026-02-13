@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEVEL LOVE &#10084;&#65039;</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BODY ET FOND ===== */
+body{
+    margin:0;
+    padding:0;
+    background:black;
+    color:#333333;  /* Texte gris foncé */
+    font-family:'Press Start 2P', cursive;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* ===== FOND AVEC DÉGRADÉ ET ÉTOILES ===== */
+#hearts-bg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background: linear-gradient(to bottom, #A7D8F5, #DFF8FF); /* Bleu clair dégradé */
+    z-index:0;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from {opacity:0.3;}
+    to {opacity:1;}
+}
+
+/* ===== LOGIN ===== */
+#login-screen{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:1;
+}
+
+input{
+    padding:10px;
+    margin-top:20px;
+    background:black;
+    border:2px solid #ff69b4;
+    color:#333333;
+    font-family:'Press Start 2P', cursive;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    background:#ff69b4;
+    border:none;
+    cursor:pointer;
+    font-family:'Press Start 2P', cursive;
+}
+
+button:hover{
+    background:#ff1493;
+    color:white;
+}
+
+#error{
+    color:red;
+    margin-top:10px;
+}
+
+/* ===== CONTENU SECRET ===== */
+#secret-content{
+    display:none;
+    padding:40px;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#ff69b4;
+}
+
+.section{
+    margin:60px 0;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+}
+
+li{
+    margin:15px 0;
+}
+
+/* ===== MINI-JEU ===== */
+#game-area{
+    position:relative;
+    width:320px;
+    height:320px;
+    margin:20px auto;
+    border:2px solid #ff69b4;
+    overflow:hidden;
+    background:rgba(255,255,255,0.05);
+}
+
+.heart, .boss{
+    position:absolute;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.boss{
+    font-size:40px;
+}
+
+/* Cœurs tombants */
+.falling-heart{
+    position:fixed;
+    top:-20px;
+    font-size:20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+.teasing-section{
+    margin-top:50px;
+    text-align:center;
+}
+
+.bar-container{
+    width:80%;
+    height:25px;
+    background:#e0e0e0;
+    border-radius:20px;
+    margin:10px auto;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, #4facfe, #00f2fe);
+    border-radius:20px;
+    transition:width 1s ease;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, #4facfe, #00f2fe);
+    border-radius:20px;
+}
+.teasing-section{
+    margin-top:60px;
+    text-align:center;
+}
+
+.bar-container{
+    width:80%;
+    height:25px;
+    background:#e0e0e0;
+    border-radius:20px;
+    margin:10px auto;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, #89f7fe, #66a6ff);
+    border-radius:20px;
+}
+
+#analyse-btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:12px;
+    background:#66a6ff;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+#analyse-btn:hover{
+    transform:scale(1.05);
+}
+
+.resultat-final{
+    margin-top:25px;
+    font-size:20px;
+    font-weight:bold;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+/* Animation pulse */
+@keyframes pulse {
+    0% { transform:scale(1); }
+    50% { transform:scale(1.08); }
+    100% { transform:scale(1); }
+}
+
+.pulse{
+    animation:pulse 1.2s infinite;
+}
+/* Tremblement écran */
+@keyframes shake {
+    0% { transform:translate(0,0); }
+    20% { transform:translate(-3px,3px); }
+    40% { transform:translate(3px,-3px); }
+    60% { transform:translate(-3px,3px); }
+    80% { transform:translate(3px,-3px); }
+    100% { transform:translate(0,0); }
+}
+
+.shake {
+    animation:shake 0.5s;
+}
+
+/* Étincelles */
+.sparkle {
+    position:fixed;
+    font-size:20px;
+    animation: sparkleAnim 1.5s ease-out forwards;
+    pointer-events:none;
+}
+
+@keyframes sparkleAnim {
+    0% { opacity:1; transform:translateY(0) scale(1); }
+    100% { opacity:0; transform:translateY(-100px) scale(1.5); }
+}
+
+
+/* ===== IMAGE / GALERIE ===== */
+.image-row {
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.photo{
+    width:150px;       /* Taille fixe */
+    height:auto;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(255,0,150,0.5);
+}
+#rencontre{
+    margin-top:60px;
+}
+
+.rencontre-texte{
+    font-size:16px;
+    margin-bottom:20px;
+}
+
+.rencontre-photo{
+    width:300px;
+    max-width:90%;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+    transition:0.4s;
+}
+
+.rencontre-photo:hover{
+    transform:scale(1.05);
+}
+
+/* ===== POEME ===== */
+.poeme-section{
+    margin:80px 0;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size:20px;
+    color:black;
+    max-width:800px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.8;
+}
+.photo2{
+    width:350px;       /* Taille fixe */
+    height:auto;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(255,0,150,0.5);
+	
+#music-section button{
+    padding:10px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    background:#ff69b4;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#music-section button:hover{
+    background:#ff1493;
+}
+
+/* ===== RECOMPENSE ===== */
+.reward-section{
+    margin:80px 0;
+}
+
+.arrow-down{
+    font-size:40px;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(12px);}
+}
+
+.reward-box{
+    margin-top:20px;
+    padding:20px 30px;
+    background:white;
+    border:3px solid #ff69b4;
+    display:inline-block;
+    cursor:pointer;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.reward-box:hover{
+    background:#ffe6f2;
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- FOND AVEC CŒURS ET ÉTOILES -->
+<div id="hearts-bg"></div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+    <h2>&#128274; ACCÈS PRIVÉ</h2>
+    <p>Entre le mot de passe secret</p>
+
+    <input type="password" id="password" placeholder="Mot de passe">
+    <button id="login-btn">Valider</button>
+
+    <p id="error"></p>
+</div>
+
+<!-- CONTENU SECRET -->
+<div id="secret-content">
+
+    <h1>&#10084;&#65039; CONNEXION SPECIALE UNLOCKED &#10084;&#65039;</h1>
+
+    <div class="section" id="raisons">
+        <h2>&#10084;&#65039; Pourquoi je t'aime :</h2>
+        <ul><font size="10">
+            <li>&#128516; &#129303; &#128014;</li>
+            <li>&#128513; &#128293; &#10024;</li>
+			</font>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>&#127918; Mini Jeu : Capture les cœurs</h2>
+        <p>Score : <span id="score">0</span></p>
+        <p>Temps restant : <span id="timer">40</span>s</p>
+        <div id="game-area"></div>
+        <p id="win-message"></p>
+    </div>
+	
+<!-- ===== COMPTEUR TEASING PREMIUM ===== -->
+<div class="teasing-section">
+    <h2>Tableau de Bord Officiel 😏</h2>
+
+    <div class="stat">
+        <p>Niveau d'attirance 🔥 <span id="attirance-value">0%</span></p>
+        <div class="bar-container">
+            <div class="bar" id="attirance-bar"></div>
+        </div>
+    </div>
+
+    <div class="stat">
+        <p>Niveau de satisfaction 😌 <span id="satisfaction-value">0%</span></p>
+        <div class="bar-container">
+            <div class="bar" id="satisfaction-bar"></div>
+        </div>
+    </div>
+
+    <div class="stat">
+        <p>Niveau d'amour ❤️ <span id="amour-value">0%</span></p>
+        <div class="bar-container">
+            <div class="bar" id="amour-bar"></div>
+        </div>
+    </div>
+
+    <button id="analyse-btn" onclick="augmenterNiveaux()">Analyser la relation</button>
+
+    <p id="resultat" class="resultat-final"></p>
+</div>
+
+    <!-- GALERIE D'IMAGES -->
+    <div class="section" id="photo-galerie">
+        <h2>&#128248;  &#10084;&#65039;</h2>
+        <div class="image-row">
+            <img src="plage1.jpg" alt="Souvenir 1" class="photo">
+            <img src="plage2.jpg" alt="Souvenir 2" class="photo">
+            <img src="plage3.jpg" alt="Souvenir 3" class="photo">
+            <img src="plage4.jpg" alt="Souvenir 4" class="photo">
+        </div>
+    </div>
+<!-- ===== LIEU DE NOTRE RENCONTRE ===== -->
+<div class="section" id="rencontre">
+    <h2>Lieu de notre rencontre LOL 💙</h2>
+
+    <p class="rencontre-texte">
+        Là où tout a commencé...
+    </p>
+
+    <img src="lieu-rencontre.PNG" alt="Lieu de notre rencontre" class="rencontre-photo">
+</div>
+
+    <!-- ===== NOUVEAU POEME ===== -->
+    <div class="section poeme-section">
+        <h2>&#10084;&#65039; Petite representation &#10084;&#65039;</h2>
+        <p>
+         Parfois je me demande… comment ai-je eu autant de chance ? &#128517 <br>
+		 tu rends ce site beaucoup plus intéressant à regarder 
+        </p>
+    </div> 
+<div class="section" id="photo-galerie">
+        <div class="image-row">
+            <img src="caricature.png" alt="Souvenir 1" class="photo2">
+        </div> 
+    </div>
+	
+	<!-- ===== BOUTON MUSIQUE ===== -->
+<div class="section" id="music-section">
+    <h2>&#127925; Ca date mais c'est pas grave</h2>
+    <button id="play-music-btn">▶️ Écouter la musique</button>
+    <audio id="love-music" src="love-is-blind.MP3"></audio>
+</div>
+
+    <!-- ===== RECOMPENSE ===== -->
+    <div class="section reward-section">
+        <h2>&#127873; Ta Récompense &#128293;</h2>
+        <div class="arrow-down">&#11015;</div>
+        <div class="reward-box" onclick="window.location.href='recompense.jpg'">
+            Clique ici pour découvrir ton cadeau secret &#128525;
+        </div>
+    </div>
+
+</div>
+
+<script>
+/* ===== LOGIN ===== */
+document.getElementById("login-btn").addEventListener("click", function() {
+    var correctPassword = "passion"; // mot de passe mis à jour
+    var userPassword = document.getElementById("password").value;
+
+    if(userPassword === correctPassword){
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("secret-content").style.display = "block";
+        startGame();
+        startFallingHearts();
+    } else {
+        document.getElementById("error").innerHTML = "&#10060; Mauvais mot de passe...";
+    }
+});
+
+/* ===== MINI-JEU ===== */
+let score = 0;
+let timeLeft = 30;
+let gameInterval;
+let timerInterval;
+let bossAppeared = false;
+
+function startGame(){
+    gameInterval = setInterval(createHeart, 800);
+    timerInterval = setInterval(updateTimer, 1000);
+}
+
+function updateTimer(){
+    timeLeft--;
+    document.getElementById("timer").innerText = timeLeft;
+
+    if(timeLeft <= 0){
+        clearInterval(gameInterval);
+        clearInterval(timerInterval);
+        document.getElementById("win-message").innerHTML =
+        "&#128148; Temps ecoulé... mais je t'aime quand meme &#10084;&#65039;";
+    }
+}
+
+function createHeart(){
+    if(bossAppeared) return;
+
+    const gameArea = document.getElementById("game-area");
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "&#10084;&#65039;";
+
+    heart.style.left = Math.random()*280 + "px";
+    heart.style.top = Math.random()*280 + "px";
+
+    heart.onclick = function(){
+        score++;
+        document.getElementById("score").innerText = score;
+        heart.remove();
+
+        if(score >= 10 && !bossAppeared){
+            spawnBoss();
+        }
+    };
+
+    gameArea.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),1500);
+}
+
+function spawnBoss(){
+    bossAppeared = true;
+    const gameArea = document.getElementById("game-area");
+    const boss = document.createElement("div");
+    boss.classList.add("boss");
+    boss.innerHTML = "&#128152;"; // cœur avec flèche pour le boss
+    boss.style.left = "120px";
+    boss.style.top = "120px";
+
+    let bossLife = 5;
+
+    boss.onclick = function(){
+        bossLife--;
+        if(bossLife <= 0){
+            boss.remove();
+            document.getElementById("win-message").innerHTML =
+            "&#127942 &#128170 ; BOSS BATTU ! Recompense : Un enorme bisous ettt... tu verra &#128527 ";
+        }
+    };
+
+    gameArea.appendChild(boss);
+}
+
+/* ===== CŒURS ET ÉTOILES EN ARRIÈRE-PLAN ===== */
+function startFallingHearts(){
+    // cœurs qui tombent
+    setInterval(()=>{
+        const heart = document.createElement("div");
+        heart.classList.add("falling-heart");
+        heart.innerHTML = "&#10084;&#65039;";
+        heart.style.left = Math.random()*100 + "vw";
+        document.getElementById("hearts-bg").appendChild(heart);
+
+        setTimeout(()=>heart.remove(),5000);
+    },500);
+
+    // création d'étoiles
+    for(let i=0;i<50;i++){
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.style.top = Math.random()*100 + "vh";
+        star.style.left = Math.random()*100 + "vw";
+        document.getElementById("hearts-bg").appendChild(star);
+    }
+}
+function animerBarre(idBarre, idValeur, cible){
+
+    let largeur = 0;
+
+    let interval = setInterval(function(){
+
+        if(largeur >= cible){
+            clearInterval(interval);
+        } else {
+            largeur++;
+            document.getElementById(idBarre).style.width = largeur + "%";
+            document.getElementById(idValeur).innerText = largeur + "%";
+        }
+
+    }, 20);
+}
+
+
+function augmenterNiveaux(){
+
+    // Empêche double clic
+    const bouton = document.getElementById("analyse-btn");
+    bouton.disabled = true;
+
+    animerBarre("attirance-bar", "attirance-value", 100);
+    animerBarre("satisfaction-bar", "satisfaction-value", 98);
+    animerBarre("amour-bar", "amour-value", 100);
+
+    setTimeout(function(){
+
+        bouton.style.display = "none";
+
+        const resultat = document.getElementById("resultat");
+        resultat.innerHTML = "🔥 Relation dangereusement parfaite 🔥";
+        resultat.style.opacity = "1";
+        resultat.classList.add("pulse");
+
+    }, 2300);
+}
+
+
+// ===== BOUTON MUSIQUE =====
+const musicBtn = document.getElementById("play-music-btn");
+const loveMusic = document.getElementById("love-music");
+
+musicBtn.addEventListener("click", () => {
+    if(loveMusic.paused){
+        loveMusic.play();
+        musicBtn.innerText = "⏸️ Pause la musique";
+    } else {
+        loveMusic.pause();
+        musicBtn.innerText = "▶️ Écouter la musique";
+    }
+});
+
+</script>
+
+</body>
+</html>
